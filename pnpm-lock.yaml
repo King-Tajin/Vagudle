@@ -183,6 +183,7 @@ settings:
 
 overrides:
   eslint-plugin-react>eslint: ^10.0.0
+  node-domexception: npm:@nolyfill/domexception@^1.0.28
 
 importers:
 
@@ -1204,6 +1205,10 @@ packages:
     peerDependencies:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
+
+  '@nolyfill/domexception@1.0.28':
+    resolution: {integrity: sha512-tlc/FcYIv5i8RYsl2iDil4A0gOihaas1R5jPcIC4Zw3GhjKsVilw90aHcVlhZPTBLGBzd379S+VcnsDjd9ChiA==}
+    engines: {node: '>=12.4.0'}
 
   '@opentelemetry/api-logs@0.220.0':
     resolution: {integrity: sha512-CmVa4ImJ+ynfrPMNaAXHET6Bhb44SwzmfyVJFq9ni2jgXJR/l7C6gfVFddNmHP+ZOkP9cf4f9DBe68qVLTHc9w==}
@@ -3465,11 +3470,6 @@ packages:
   no-case@3.0.4:
     resolution: {integrity: sha512-fgAN3jGAh+RoxUGZHTSOLJIqUc2wmoBwGR4tbpNAKmmovFoWq0OdRkb0VkldReO2a2iBT/OEulG9XSUc10r3zg==}
 
-  node-domexception@1.0.0:
-    resolution: {integrity: sha512-/jKZoMpw0F8GRwl4/eLROPA3cfcXtLApP0QzLmUT/HuPCZWyB7IY9ZrMeKw2O/nFIqPQB3PVM9aYm0F312AXDQ==}
-    engines: {node: '>=10.5.0'}
-    deprecated: Use your platform's native DOMException instead
-
   node-exports-info@1.6.2:
     resolution: {integrity: sha512-kXs9Go0cah0qHVV2v389IXQLdLCeE1xfFtjOAF+iobu0OIoG1pje8At2vMHyaPMiPMnG/LWP50twML21eMcAag==}
     engines: {node: '>= 0.4'}
@@ -5146,6 +5146,8 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
+  '@nolyfill/domexception@1.0.28': {}
+
   '@opentelemetry/api-logs@0.220.0':
     dependencies:
       '@opentelemetry/api': 1.9.1
@@ -6739,7 +6741,7 @@ snapshots:
 
   formdata-node@4.4.1:
     dependencies:
-      node-domexception: 1.0.0
+      node-domexception: '@nolyfill/domexception@1.0.28'
       web-streams-polyfill: 4.0.0-beta.3
 
   fraction.js@5.3.4: {}
@@ -7268,8 +7270,6 @@ snapshots:
     dependencies:
       lower-case: 2.0.2
       tslib: 2.9.1
-
-  node-domexception@1.0.0: {}
 
   node-exports-info@1.6.2:
     dependencies:

@@ -93,19 +93,29 @@ export const DailyScheduleModal = ({ isOpen, handleClose }: Props) => {
   const handleNativeAdd = async () => {
     setNativeMessage(null);
     setIsWorking(true);
-    const result = await addNativeDailyReminders(selectedHour);
-    setIsWorking(false);
-    if (result === "ok") setAddedHour(selectedHour);
-    else showNativeFailure(result);
+    try {
+      const result = await addNativeDailyReminders(selectedHour);
+      if (result === "ok") setAddedHour(selectedHour);
+      else showNativeFailure(result);
+    } catch {
+      showNativeFailure("failed");
+    } finally {
+      setIsWorking(false);
+    }
   };
 
   const handleNativeRemove = async () => {
     setNativeMessage(null);
     setIsWorking(true);
-    const result = await removeNativeDailyReminders();
-    setIsWorking(false);
-    if (result === "ok") setAddedHour(null);
-    else showNativeFailure(result);
+    try {
+      const result = await removeNativeDailyReminders();
+      if (result === "ok") setAddedHour(null);
+      else showNativeFailure(result);
+    } catch {
+      showNativeFailure("failed");
+    } finally {
+      setIsWorking(false);
+    }
   };
 
   const isNativeUpToDate = addedHour !== null && addedHour === selectedHour;

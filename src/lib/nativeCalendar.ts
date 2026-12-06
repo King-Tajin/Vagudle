@@ -79,11 +79,7 @@ const deleteEventsQuietly = async (
   plugin: CapacitorCalendarPlugin,
   ids: string[]
 ) => {
-  for (const id of ids) {
-    try {
-      await plugin.deleteEvent({ id });
-    } catch {}
-  }
+  await Promise.allSettled(ids.map(async (id) => plugin.deleteEvent({ id })));
 };
 
 const clearReminderEvents = async (plugin: CapacitorCalendarPlugin) => {
@@ -106,7 +102,6 @@ export const addNativeDailyReminders = async (
   const plugin = getPlugin();
   if (!plugin) return "failed";
 
-  const createdIds: string[] = [];
   try {
     const permissions = await plugin.requestPermissions();
     if (!hasFullAccess(permissions)) return "denied";
@@ -115,25 +110,34 @@ export const addNativeDailyReminders = async (
 
     const now = new Date();
     const notesSuffix = `\n${getNotesMarker()}`;
-    for (let weekday = 0; weekday < DAILY_SCHEDULE.length; weekday += 1) {
-      const entry = DAILY_SCHEDULE[weekday];
-      const startDate = getNextOccurrenceMs(weekday, hourUtc, now);
-      const { id } = await plugin.createEvent({
-        title: strings.DAILY_CALENDAR_EVENT_TITLE,
-        notes:
-          strings.DAILY_CALENDAR_EVENT_NOTES(
-            strings.DAILY_SCHEDULE_WORD_LENGTH_TEXT(entry.wordLength),
-            (entry.hardMode
-              ? strings.DAILY_SCHEDULE_HARD_LABEL
-              : strings.DAILY_SCHEDULE_NORMAL_LABEL
-            ).toLowerCase()
-          ) + notesSuffix,
-        startDate,
-        endDate: startDate + EVENT_DURATION_MS,
-        firstReminderMinutes: 0,
-        recurrence: { frequency: "weekly" },
-      });
-      if (id) createdIds.push(id);
+    const results = await Promise.allSettled(
+      DAILY_SCHEDULE.map(async (entry, weekday) => {
+        const startDate = getNextOccurrenceMs(weekday, hourUtc, now);
+        return plugin.createEvent({
+          title: strings.DAILY_CALENDAR_EVENT_TITLE,
+          notes:
+            strings.DAILY_CALENDAR_EVENT_NOTES(
+              strings.DAILY_SCHEDULE_WORD_LENGTH_TEXT(entry.wordLength),
+              (entry.hardMode
+                ? strings.DAILY_SCHEDULE_HARD_LABEL
+                : strings.DAILY_SCHEDULE_NORMAL_LABEL
+              ).toLowerCase()
+            ) + notesSuffix,
+          startDate,
+          endDate: startDate + EVENT_DURATION_MS,
+          firstReminderMinutes: 0,
+          recurrence: { frequency: "weekly" },
+        });
+      })
+    );
+
+    const createdIds = results.flatMap((result) =>
+      result.status === "fulfilled" && result.value.id ? [result.value.id] : []
+    );
+
+    if (results.some((result) => result.status === "rejected")) {
+      await deleteEventsQuietly(plugin, createdIds);
+      return "failed";
     }
 
     saveStored({
@@ -143,7 +147,6 @@ export const addNativeDailyReminders = async (
     });
     return "ok";
   } catch {
-    await deleteEventsQuietly(plugin, createdIds);
     return "failed";
   }
 };
