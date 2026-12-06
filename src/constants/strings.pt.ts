@@ -455,6 +455,28 @@ export const DAILY_SCHEDULE_DOWNLOAD_BUTTON_TEXT = "BAIXAR";
 export const DAILY_SCHEDULE_DISMISS_BUTTON_TEXT = "DISPENSAR";
 export const DAILY_SCHEDULE_FOOTER_NOTE_TEXT =
   'O Apple Calendar e o Outlook podem assinar diretamente pelo botão acima. No Google Agenda, use o botão de copiar e adicione em "Outras agendas → Do URL".';
+export const DAILY_SCHEDULE_NATIVE_DESCRIPTION =
+  "Adicione um lembrete recorrente ao seu calendário com um toque. Escolha a que horas você quer ser lembrado:";
+export const DAILY_SCHEDULE_NATIVE_ADD_ARIA_LABEL =
+  "Adicionar lembretes diários ao calendário";
+export const DAILY_SCHEDULE_NATIVE_ADD_BUTTON_TEXT = "ADICIONAR";
+export const DAILY_SCHEDULE_NATIVE_UPDATE_BUTTON_TEXT = "ATUALIZAR";
+export const DAILY_SCHEDULE_NATIVE_ADDING_BUTTON_TEXT = "ADICIONANDO...";
+export const DAILY_SCHEDULE_NATIVE_ADDED_BUTTON_TEXT = "ADICIONADO";
+export const DAILY_SCHEDULE_NATIVE_REMOVE_ARIA_LABEL =
+  "Remover lembretes diários do calendário";
+export const DAILY_SCHEDULE_NATIVE_DENIED_TEXT =
+  "O acesso ao calendário foi negado. Permita-o nas configurações do dispositivo para adicionar lembretes.";
+export const DAILY_SCHEDULE_NATIVE_FAILED_TEXT =
+  "Não foi possível atualizar o calendário. Tente novamente.";
+export const DAILY_SCHEDULE_NATIVE_FOOTER_NOTE_TEXT =
+  "Os lembretes são adicionados ao calendário padrão do dispositivo e se repetem toda semana. Remova-os aqui quando quiser.";
+export const DAILY_CALENDAR_EVENT_TITLE = "Jogue o Vagudle de hoje";
+export const DAILY_CALENDAR_EVENT_NOTES = (
+  lengthText: string,
+  modeLabel: string
+) =>
+  `Lembrete para jogar o Diário de hoje no Vagudle. Palavra de hoje: ${lengthText}, modo ${modeLabel}.`;
 
 export const ACHIEVEMENTS_HIDDEN_PLACEHOLDER = "???";
 export const ACHIEVEMENTS_PROGRESS_LABEL = "PROGRESSO";

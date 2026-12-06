@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { Hash, BookOpen, Target } from "lucide-react";
 import { SettingsToggle } from "../../SettingsToggle";
 import { BackgroundDropdown } from "../BackgroundDropdown";

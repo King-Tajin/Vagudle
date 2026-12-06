@@ -1,4 +1,5 @@
-import React, {
+import type React from "react";
+import {
   useState,
   useEffect,
   useRef,
@@ -109,6 +110,7 @@ import {
   getInactivityBaselineDate,
 } from "./lib/activity";
 import { requestAppReviewForWins } from "./lib/appReview";
+import { resyncNativeDailyReminders } from "./lib/nativeCalendar";
 import type { ChallengeConfig } from "./lib/challenge";
 import type { DuelConfig } from "./lib/duel";
 import type { ActivityErrorReason } from "./components/screens/ErrorScreens";
@@ -138,6 +140,10 @@ function App() {
     dismiss: dismissAlert,
     cancel: cancelAlert,
   } = useAlert();
+
+  useEffect(() => {
+    void resyncNativeDailyReminders();
+  }, []);
 
   const isMobile = useIsMobile();
   const isMobileRef = useRef(isMobile);

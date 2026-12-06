@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import { AlertCircle, CheckCircle, Info, Link, Sparkles } from "lucide-react";
 import {
   DICT_LABELS,

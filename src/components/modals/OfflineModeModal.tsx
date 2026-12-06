@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
 import { WifiOff, Wifi, Check, AlertTriangle, Loader2 } from "lucide-react";
 import { BaseModal } from "./BaseModal";
 import strings from "../../constants/strings";

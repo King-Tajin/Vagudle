@@ -1,4 +1,5 @@
-import React, { Suspense } from "react";
+import type React from "react";
+import { Suspense } from "react";
 import { BackgroundGrid } from "./BackgroundGrid";
 import { VagudleSprinkles } from "./VagudleSprinkles";
 import { BACKGROUNDS, type BackgroundId } from "../../lib/backgrounds";

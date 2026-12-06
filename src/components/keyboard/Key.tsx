@@ -1,4 +1,5 @@
-import React, { type ReactNode } from "react";
+import type React from "react";
+import { type ReactNode } from "react";
 import classnames from "classnames";
 import { type CharStatus, describeLetterStatus } from "../../lib/statuses";
 import { REVEAL_TIME_MS } from "../../constants/settings";

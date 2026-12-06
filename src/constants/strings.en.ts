@@ -441,6 +441,28 @@ export const DAILY_SCHEDULE_DOWNLOAD_BUTTON_TEXT = "DOWNLOAD";
 export const DAILY_SCHEDULE_DISMISS_BUTTON_TEXT = "DISMISS";
 export const DAILY_SCHEDULE_FOOTER_NOTE_TEXT =
   'Apple Calendar and Outlook can subscribe directly via the button above. For Google Calendar, use the copy button and add it under "Other calendars → From URL".';
+export const DAILY_SCHEDULE_NATIVE_DESCRIPTION =
+  "Add a repeating reminder to your calendar in one tap. Pick what hour you want reminded:";
+export const DAILY_SCHEDULE_NATIVE_ADD_ARIA_LABEL =
+  "Add daily reminders to your calendar";
+export const DAILY_SCHEDULE_NATIVE_ADD_BUTTON_TEXT = "ADD";
+export const DAILY_SCHEDULE_NATIVE_UPDATE_BUTTON_TEXT = "UPDATE";
+export const DAILY_SCHEDULE_NATIVE_ADDING_BUTTON_TEXT = "ADDING...";
+export const DAILY_SCHEDULE_NATIVE_ADDED_BUTTON_TEXT = "ADDED";
+export const DAILY_SCHEDULE_NATIVE_REMOVE_ARIA_LABEL =
+  "Remove daily reminders from your calendar";
+export const DAILY_SCHEDULE_NATIVE_DENIED_TEXT =
+  "Calendar access was denied. Allow it in your device settings to add reminders.";
+export const DAILY_SCHEDULE_NATIVE_FAILED_TEXT =
+  "Couldn't update your calendar. Please try again.";
+export const DAILY_SCHEDULE_NATIVE_FOOTER_NOTE_TEXT =
+  "Reminders are added to your device's default calendar and repeat weekly. Remove them here any time.";
+export const DAILY_CALENDAR_EVENT_TITLE = "Play today's Vagudle";
+export const DAILY_CALENDAR_EVENT_NOTES = (
+  lengthText: string,
+  modeLabel: string
+) =>
+  `Reminder to play today's Vagudle daily word. Today's word: ${lengthText}, ${modeLabel} mode.`;
 
 export const ACHIEVEMENTS_HIDDEN_PLACEHOLDER = "???";
 export const ACHIEVEMENTS_PROGRESS_LABEL = "PROGRESS";

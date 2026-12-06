@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState, useMemo } from "react";
+import type React from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { m } from "framer-motion";
 import cn from "classnames";
 import VagudleIcon from "@/assets/icons/vagudle.svg?react";

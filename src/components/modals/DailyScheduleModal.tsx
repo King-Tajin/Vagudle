@@ -5,6 +5,7 @@ import {
   Check,
   Copy,
   Loader2,
+  Trash2,
 } from "lucide-react";
 import { BaseModal } from "./BaseModal";
 import {
@@ -19,6 +20,13 @@ import {
   getDailyCalendarHttpsUrl,
   getDailyCalendarWebcalUrl,
 } from "../../lib/daily";
+import {
+  addNativeDailyReminders,
+  getNativeDailyReminderState,
+  isNativeCalendarAvailable,
+  removeNativeDailyReminders,
+  type NativeCalendarResult,
+} from "../../lib/nativeCalendar";
 import strings from "../../constants/strings";
 
 type Props = {
@@ -31,9 +39,15 @@ const SUBSCRIBE_FALLBACK_DELAY_MS = 8000;
 export const DailyScheduleModal = ({ isOpen, handleClose }: Props) => {
   const today = getCurrentDailyWeekday();
   const localUnlockTime = getLocalDailyUnlockTime();
-  const [selectedHour, setSelectedHour] = useState(
-    DAILY_CALENDAR_FIRST_HOUR_UTC
+  const [useNativeCalendar] = useState(isNativeCalendarAvailable);
+  const [addedHour, setAddedHour] = useState<number | null>(
+    () => getNativeDailyReminderState()?.hourUtc ?? null
   );
+  const [selectedHour, setSelectedHour] = useState(
+    () => addedHour ?? DAILY_CALENDAR_FIRST_HOUR_UTC
+  );
+  const [isWorking, setIsWorking] = useState(false);
+  const [nativeMessage, setNativeMessage] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [showDownloadPrompt, setShowDownloadPrompt] = useState(false);
   const [isChecking, setIsChecking] = useState(false);
@@ -67,6 +81,34 @@ export const DailyScheduleModal = ({ isOpen, handleClose }: Props) => {
     document.body.removeChild(link);
     setShowDownloadPrompt(false);
   };
+
+  const showNativeFailure = (result: NativeCalendarResult) => {
+    setNativeMessage(
+      result === "denied"
+        ? strings.DAILY_SCHEDULE_NATIVE_DENIED_TEXT
+        : strings.DAILY_SCHEDULE_NATIVE_FAILED_TEXT
+    );
+  };
+
+  const handleNativeAdd = async () => {
+    setNativeMessage(null);
+    setIsWorking(true);
+    const result = await addNativeDailyReminders(selectedHour);
+    setIsWorking(false);
+    if (result === "ok") setAddedHour(selectedHour);
+    else showNativeFailure(result);
+  };
+
+  const handleNativeRemove = async () => {
+    setNativeMessage(null);
+    setIsWorking(true);
+    const result = await removeNativeDailyReminders();
+    setIsWorking(false);
+    if (result === "ok") setAddedHour(null);
+    else showNativeFailure(result);
+  };
+
+  const isNativeUpToDate = addedHour !== null && addedHour === selectedHour;
 
   const handleSubscribeClick = () => {
     setShowDownloadPrompt(false);
@@ -170,7 +212,9 @@ export const DailyScheduleModal = ({ isOpen, handleClose }: Props) => {
             {strings.DAILY_SCHEDULE_ADD_TO_CALENDAR_HEADING}
           </p>
           <p className="font-code text-xs text-gray-500 leading-snug">
-            {strings.DAILY_SCHEDULE_SUBSCRIBE_DESCRIPTION}
+            {useNativeCalendar
+              ? strings.DAILY_SCHEDULE_NATIVE_DESCRIPTION
+              : strings.DAILY_SCHEDULE_SUBSCRIBE_DESCRIPTION}
           </p>
 
           <select
@@ -198,40 +242,108 @@ export const DailyScheduleModal = ({ isOpen, handleClose }: Props) => {
               border: "1px solid rgba(255,255,255,0.06)",
             }}
           >
-            <button
-              type="button"
-              onClick={handleSubscribeClick}
-              disabled={isChecking}
-              className="flex-1 flex items-center justify-center gap-1 font-pixel text-[9px] tracking-widest px-2 py-2 pixel-border-sm text-crown-amber hover:text-crown-gold transition-colors disabled:opacity-60 disabled:cursor-wait"
-              style={{ border: "1px solid rgba(212,175,55,0.4)" }}
-              aria-label={strings.DAILY_SCHEDULE_SUBSCRIBE_ARIA_LABEL}
-            >
-              {isChecking ? (
-                <>
-                  <Loader2 className="w-3 h-3 animate-spin" />
-                  {strings.DAILY_SCHEDULE_OPENING_BUTTON_TEXT}
-                </>
-              ) : (
-                <>
-                  <CalendarPlus className="w-3 h-3" />
-                  {strings.DAILY_SCHEDULE_SUBSCRIBE_BUTTON_TEXT}
-                </>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={handleCopy}
-              className="p-2 pixel-border-sm text-gray-400 hover:text-white transition-colors shrink-0"
-              style={{ border: "1px solid rgba(255,255,255,0.15)" }}
-              aria-label={strings.DAILY_SCHEDULE_COPY_ARIA_LABEL}
-            >
-              {copied ? (
-                <Check className="w-3 h-3 text-green-400" />
-              ) : (
-                <Copy className="w-3 h-3" />
-              )}
-            </button>
+            {useNativeCalendar ? (
+              <>
+                <button
+                  type="button"
+                  onClick={handleNativeAdd}
+                  disabled={isWorking || isNativeUpToDate}
+                  className="flex-1 flex items-center justify-center gap-1 font-pixel text-[9px] tracking-widest px-2 py-2 pixel-border-sm text-crown-amber hover:text-crown-gold transition-colors disabled:opacity-60 disabled:cursor-default"
+                  style={{ border: "1px solid rgba(212,175,55,0.4)" }}
+                  aria-label={strings.DAILY_SCHEDULE_NATIVE_ADD_ARIA_LABEL}
+                >
+                  {isWorking ? (
+                    <>
+                      <Loader2 className="w-3 h-3 animate-spin" />
+                      {strings.DAILY_SCHEDULE_NATIVE_ADDING_BUTTON_TEXT}
+                    </>
+                  ) : isNativeUpToDate ? (
+                    <>
+                      <Check className="w-3 h-3 text-green-400" />
+                      {strings.DAILY_SCHEDULE_NATIVE_ADDED_BUTTON_TEXT}
+                    </>
+                  ) : (
+                    <>
+                      <CalendarPlus className="w-3 h-3" />
+                      {addedHour === null
+                        ? strings.DAILY_SCHEDULE_NATIVE_ADD_BUTTON_TEXT
+                        : strings.DAILY_SCHEDULE_NATIVE_UPDATE_BUTTON_TEXT}
+                    </>
+                  )}
+                </button>
+                {addedHour !== null && (
+                  <button
+                    type="button"
+                    onClick={handleNativeRemove}
+                    disabled={isWorking}
+                    className="p-2 pixel-border-sm text-gray-400 hover:text-white transition-colors shrink-0 disabled:opacity-60"
+                    style={{ border: "1px solid rgba(255,255,255,0.15)" }}
+                    aria-label={strings.DAILY_SCHEDULE_NATIVE_REMOVE_ARIA_LABEL}
+                  >
+                    <Trash2 className="w-3 h-3" />
+                  </button>
+                )}
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={handleSubscribeClick}
+                  disabled={isChecking}
+                  className="flex-1 flex items-center justify-center gap-1 font-pixel text-[9px] tracking-widest px-2 py-2 pixel-border-sm text-crown-amber hover:text-crown-gold transition-colors disabled:opacity-60 disabled:cursor-wait"
+                  style={{ border: "1px solid rgba(212,175,55,0.4)" }}
+                  aria-label={strings.DAILY_SCHEDULE_SUBSCRIBE_ARIA_LABEL}
+                >
+                  {isChecking ? (
+                    <>
+                      <Loader2 className="w-3 h-3 animate-spin" />
+                      {strings.DAILY_SCHEDULE_OPENING_BUTTON_TEXT}
+                    </>
+                  ) : (
+                    <>
+                      <CalendarPlus className="w-3 h-3" />
+                      {strings.DAILY_SCHEDULE_SUBSCRIBE_BUTTON_TEXT}
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="p-2 pixel-border-sm text-gray-400 hover:text-white transition-colors shrink-0"
+                  style={{ border: "1px solid rgba(255,255,255,0.15)" }}
+                  aria-label={strings.DAILY_SCHEDULE_COPY_ARIA_LABEL}
+                >
+                  {copied ? (
+                    <Check className="w-3 h-3 text-green-400" />
+                  ) : (
+                    <Copy className="w-3 h-3" />
+                  )}
+                </button>
+              </>
+            )}
           </div>
+
+          {nativeMessage && (
+            <div
+              className="flex items-center justify-between gap-2 px-3 py-2"
+              style={{
+                background: "rgba(212,175,55,0.08)",
+                border: "1px solid rgba(212,175,55,0.35)",
+              }}
+              role="alert"
+            >
+              <p className="font-code text-xs text-gray-300 leading-snug">
+                {nativeMessage}
+              </p>
+              <button
+                type="button"
+                onClick={() => setNativeMessage(null)}
+                className="font-pixel text-[9px] tracking-widest px-2 py-1.5 text-gray-500 hover:text-gray-300 transition-colors shrink-0"
+              >
+                {strings.DAILY_SCHEDULE_DISMISS_BUTTON_TEXT}
+              </button>
+            </div>
+          )}
 
           {showDownloadPrompt && (
             <div
@@ -265,7 +377,9 @@ export const DailyScheduleModal = ({ isOpen, handleClose }: Props) => {
           )}
 
           <p className="font-code text-[11px] text-gray-600 leading-snug">
-            {strings.DAILY_SCHEDULE_FOOTER_NOTE_TEXT}
+            {useNativeCalendar
+              ? strings.DAILY_SCHEDULE_NATIVE_FOOTER_NOTE_TEXT
+              : strings.DAILY_SCHEDULE_FOOTER_NOTE_TEXT}
           </p>
         </div>
       </div>

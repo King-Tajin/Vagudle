@@ -447,6 +447,28 @@ export const DAILY_SCHEDULE_DOWNLOAD_BUTTON_TEXT = "LADDA NER";
 export const DAILY_SCHEDULE_DISMISS_BUTTON_TEXT = "AVFÄRDA";
 export const DAILY_SCHEDULE_FOOTER_NOTE_TEXT =
   'Apple Kalender och Outlook kan prenumerera direkt via knappen ovan. För Google Kalender, använd kopieringsknappen och lägg till den under "Andra kalendrar → Från URL".';
+export const DAILY_SCHEDULE_NATIVE_DESCRIPTION =
+  "Lägg till en återkommande påminnelse i din kalender med ett tryck. Välj vilken timme du vill bli påmind:";
+export const DAILY_SCHEDULE_NATIVE_ADD_ARIA_LABEL =
+  "Lägg till dagliga påminnelser i kalendern";
+export const DAILY_SCHEDULE_NATIVE_ADD_BUTTON_TEXT = "LÄGG TILL";
+export const DAILY_SCHEDULE_NATIVE_UPDATE_BUTTON_TEXT = "UPPDATERA";
+export const DAILY_SCHEDULE_NATIVE_ADDING_BUTTON_TEXT = "LÄGGER TILL...";
+export const DAILY_SCHEDULE_NATIVE_ADDED_BUTTON_TEXT = "TILLAGD";
+export const DAILY_SCHEDULE_NATIVE_REMOVE_ARIA_LABEL =
+  "Ta bort dagliga påminnelser från kalendern";
+export const DAILY_SCHEDULE_NATIVE_DENIED_TEXT =
+  "Åtkomst till kalendern nekades. Tillåt den i enhetens inställningar för att lägga till påminnelser.";
+export const DAILY_SCHEDULE_NATIVE_FAILED_TEXT =
+  "Kunde inte uppdatera kalendern. Försök igen.";
+export const DAILY_SCHEDULE_NATIVE_FOOTER_NOTE_TEXT =
+  "Påminnelserna läggs till i enhetens standardkalender och upprepas varje vecka. Ta bort dem här när du vill.";
+export const DAILY_CALENDAR_EVENT_TITLE = "Spela dagens Vagudle";
+export const DAILY_CALENDAR_EVENT_NOTES = (
+  lengthText: string,
+  modeLabel: string
+) =>
+  `Påminnelse om att spela dagens dagliga ord i Vagudle. Dagens ord: ${lengthText}, ${modeLabel} läge.`;
 
 export const ACHIEVEMENTS_HIDDEN_PLACEHOLDER = "???";
 export const ACHIEVEMENTS_PROGRESS_LABEL = "FRAMSTEG";

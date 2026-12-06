@@ -5,7 +5,7 @@ import type { ChallengeConfig } from "../../lib/challenge";
 import type { DuelConfig } from "../../lib/duel";
 import type { DailyConfig } from "../../lib/daily";
 import type { GameMode } from "../../lib/gameMode";
-import React from "react";
+import type React from "react";
 import strings from "../../constants/strings";
 
 const BannerFrame = ({ children }: { children: React.ReactNode }) => (

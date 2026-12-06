@@ -1,9 +1,5 @@
-import React, {
-  useState,
-  useEffect,
-  useRef,
-  useSyncExternalStore,
-} from "react";
+import type React from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { m } from "framer-motion";
 import Snowflake from "../../assets/icons/snowflake.svg?react";
 

@@ -1,6 +1,7 @@
 import { type CharStatus } from "../../lib/statuses";
 import { Key } from "./Key";
-import React, { useEffect, useEffectEvent, useRef } from "react";
+import type React from "react";
+import { useEffect, useEffectEvent, useRef } from "react";
 import { localeAwareUpperCase } from "../../lib/words";
 import { isNativeApp } from "../../lib/browser";
 import { triggerKeyHaptic } from "../../lib/haptics";

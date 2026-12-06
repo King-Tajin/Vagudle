@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
 import { NORMAL_MODE_MAX_CHALLENGES } from "../../constants/settings";
 import { type CharStatus } from "../../lib/statuses";
 import { CompletedRow } from "./CompletedRow";

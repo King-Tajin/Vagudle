@@ -239,6 +239,37 @@ type CapacitorPlayIntegrityPlugin = {
   }) => Promise<{ token: string }>;
 };
 
+type CapacitorCalendarPermissionState =
+  "prompt" | "prompt-with-rationale" | "granted" | "denied";
+
+type CapacitorCalendarPermissionStatus = {
+  readCalendar: CapacitorCalendarPermissionState;
+  writeCalendar: CapacitorCalendarPermissionState;
+};
+
+type CapacitorCalendarEventOptions = {
+  title: string;
+  notes?: string;
+  startDate: number;
+  endDate: number;
+  firstReminderMinutes?: number;
+  recurrence?: {
+    frequency: "daily" | "weekly" | "monthly" | "yearly";
+    interval?: number;
+    endDate?: number;
+    count?: number;
+  };
+};
+
+type CapacitorCalendarPlugin = {
+  checkPermissions: () => Promise<CapacitorCalendarPermissionStatus>;
+  requestPermissions: () => Promise<CapacitorCalendarPermissionStatus>;
+  createEvent: (
+    options: CapacitorCalendarEventOptions
+  ) => Promise<{ id?: string }>;
+  deleteEvent: (options: { id?: string; notes?: string }) => Promise<void>;
+};
+
 interface Window {
   Capacitor?: {
     isNativePlatform?: () => boolean;
@@ -258,6 +289,7 @@ interface Window {
       Share?: CapacitorSharePlugin;
       Network?: CapacitorNetworkPlugin;
       PlayIntegrity?: CapacitorPlayIntegrityPlugin;
+      Calendar?: CapacitorCalendarPlugin;
     };
   };
 }

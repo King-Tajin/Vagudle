@@ -467,6 +467,28 @@ export const DAILY_SCHEDULE_DOWNLOAD_BUTTON_TEXT = "POBIERZ";
 export const DAILY_SCHEDULE_DISMISS_BUTTON_TEXT = "ODRZUĆ";
 export const DAILY_SCHEDULE_FOOTER_NOTE_TEXT =
   "Apple Calendar i Outlook mogą subskrybować bezpośrednio za pomocą przycisku powyżej. W przypadku Google Calendar użyj przycisku kopiowania i dodaj kanał w sekcji „Inne kalendarze → Z adresu URL”.";
+export const DAILY_SCHEDULE_NATIVE_DESCRIPTION =
+  "Dodaj cykliczne przypomnienie do kalendarza jednym dotknięciem. Wybierz, o której godzinie chcesz być przypominany:";
+export const DAILY_SCHEDULE_NATIVE_ADD_ARIA_LABEL =
+  "Dodaj codzienne przypomnienia do kalendarza";
+export const DAILY_SCHEDULE_NATIVE_ADD_BUTTON_TEXT = "DODAJ";
+export const DAILY_SCHEDULE_NATIVE_UPDATE_BUTTON_TEXT = "ZAKTUALIZUJ";
+export const DAILY_SCHEDULE_NATIVE_ADDING_BUTTON_TEXT = "DODAWANIE...";
+export const DAILY_SCHEDULE_NATIVE_ADDED_BUTTON_TEXT = "DODANO";
+export const DAILY_SCHEDULE_NATIVE_REMOVE_ARIA_LABEL =
+  "Usuń codzienne przypomnienia z kalendarza";
+export const DAILY_SCHEDULE_NATIVE_DENIED_TEXT =
+  "Odmówiono dostępu do kalendarza. Zezwól na niego w ustawieniach urządzenia, aby dodać przypomnienia.";
+export const DAILY_SCHEDULE_NATIVE_FAILED_TEXT =
+  "Nie udało się zaktualizować kalendarza. Spróbuj ponownie.";
+export const DAILY_SCHEDULE_NATIVE_FOOTER_NOTE_TEXT =
+  "Przypomnienia trafiają do domyślnego kalendarza na urządzeniu i powtarzają się co tydzień. Możesz je tu usunąć w dowolnej chwili.";
+export const DAILY_CALENDAR_EVENT_TITLE = "Zagraj w dzisiejsze Vagudle";
+export const DAILY_CALENDAR_EVENT_NOTES = (
+  lengthText: string,
+  modeLabel: string
+) =>
+  `Przypomnienie o dzisiejszym dziennym słowie w Vagudle. Dzisiejsze słowo: ${lengthText}, tryb ${modeLabel}.`;
 
 export const ACHIEVEMENTS_HIDDEN_PLACEHOLDER = "???";
 export const ACHIEVEMENTS_PROGRESS_LABEL = "POSTĘP";

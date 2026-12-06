@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import type React from "react";
+import { useState, useEffect, useRef } from "react";
 import { BaseModal } from "../BaseModal";
 import { ChallengeCreatorModal } from "../ChallengeCreatorModal";
 import { GeneralSettingsPage } from "./pages/GeneralSettingsPage";

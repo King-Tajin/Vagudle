@@ -1,5 +1,5 @@
 import { isDiscordActivity, openExternalLink } from "../lib/discord";
-import React from "react";
+import type React from "react";
 
 type Props = {
   href: string;
