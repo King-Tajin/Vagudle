@@ -120,6 +120,8 @@ export const SETTINGS_NOTIFICATIONS_INACTIVITY_LABEL =
   "Påminnelse vid inaktivitet";
 export const SETTINGS_NOTIFICATIONS_INACTIVITY_DESCRIPTION =
   "Bli knuffad om du inte har spelat på ett tag.";
+export const SETTINGS_NOTIFICATIONS_PERMISSION_DENIED =
+  "Aviseringar är blockerade. Aktivera dem i enhetens inställningar för att slå på detta.";
 export const SETTINGS_NOTIFICATIONS_INACTIVITY_DAYS_SUFFIX =
   "dagars inaktivitet";
 export const SETTINGS_NOTIFICATIONS_REMINDER_HOUR_ARIA_LABEL =

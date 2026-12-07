@@ -133,6 +133,8 @@ export const SETTINGS_NOTIFICATIONS_INACTIVITY_LABEL =
   "Przypomnienie o nieaktywności";
 export const SETTINGS_NOTIFICATIONS_INACTIVITY_DESCRIPTION =
   "Otrzymaj przypomnienie po dłuższej przerwie w grze.";
+export const SETTINGS_NOTIFICATIONS_PERMISSION_DENIED =
+  "Powiadomienia są zablokowane. Włącz je w ustawieniach urządzenia, aby aktywować tę opcję.";
 export const SETTINGS_NOTIFICATIONS_INACTIVITY_DAYS_SUFFIX =
   "dni nieaktywności";
 export const SETTINGS_NOTIFICATIONS_REMINDER_HOUR_ARIA_LABEL =

@@ -114,6 +114,8 @@ export const SETTINGS_NOTIFICATIONS_CUSTOM_TIME_DESCRIPTION =
 export const SETTINGS_NOTIFICATIONS_INACTIVITY_LABEL = "Inactivity Reminder";
 export const SETTINGS_NOTIFICATIONS_INACTIVITY_DESCRIPTION =
   "Get nudged if you haven't played in a while.";
+export const SETTINGS_NOTIFICATIONS_PERMISSION_DENIED =
+  "Notifications are blocked. Enable them in your device settings to turn this on.";
 export const SETTINGS_NOTIFICATIONS_INACTIVITY_DAYS_SUFFIX =
   "days of inactivity";
 export const SETTINGS_NOTIFICATIONS_REMINDER_HOUR_ARIA_LABEL = "Reminder hour";

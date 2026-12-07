@@ -119,6 +119,8 @@ export const SETTINGS_NOTIFICATIONS_INACTIVITY_LABEL =
   "Lembrete de inatividade";
 export const SETTINGS_NOTIFICATIONS_INACTIVITY_DESCRIPTION =
   "Receba um empurrãozinho se você ficar um tempo sem jogar.";
+export const SETTINGS_NOTIFICATIONS_PERMISSION_DENIED =
+  "As notificações estão bloqueadas. Ative-as nas configurações do dispositivo para ligar isto.";
 export const SETTINGS_NOTIFICATIONS_INACTIVITY_DAYS_SUFFIX =
   "dias de inatividade";
 export const SETTINGS_NOTIFICATIONS_REMINDER_HOUR_ARIA_LABEL =

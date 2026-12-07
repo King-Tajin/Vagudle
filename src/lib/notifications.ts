@@ -143,25 +143,84 @@ const ensureActionTypesRegistered = async (
   } catch {}
 };
 
-const ensurePermission = async (
-  plugin: CapacitorLocalNotificationsPlugin
-): Promise<boolean> => {
+const PERMISSION_REQUESTED_KEY = "vagudle_notification_permission_requested";
+
+let permissionRequestInFlight: Promise<boolean> | null = null;
+
+const hasRequestedPermission = (): boolean => {
   try {
-    const current = await plugin.checkPermissions();
-    if (current.display === "granted") return true;
-    const requested = await plugin.requestPermissions();
-    return requested.display === "granted";
+    return localStorage.getItem(PERMISSION_REQUESTED_KEY) === "true";
   } catch {
     return false;
   }
 };
+
+const markPermissionRequested = (): void => {
+  try {
+    localStorage.setItem(PERMISSION_REQUESTED_KEY, "true");
+  } catch {}
+};
+
+const requestPermissionOnce = (
+  plugin: CapacitorLocalNotificationsPlugin
+): Promise<boolean> => {
+  if (permissionRequestInFlight) return permissionRequestInFlight;
+  markPermissionRequested();
+  permissionRequestInFlight = plugin
+    .requestPermissions()
+    .then((requested) => requested.display === "granted")
+    .catch(() => false)
+    .finally(() => {
+      permissionRequestInFlight = null;
+    });
+  return permissionRequestInFlight;
+};
+
+const ensurePermission = async (
+  plugin: CapacitorLocalNotificationsPlugin,
+  allowPrompt: boolean
+): Promise<boolean> => {
+  try {
+    const current = await plugin.checkPermissions();
+    if (current.display === "granted") return true;
+    if (!allowPrompt || hasRequestedPermission()) return false;
+    return await requestPermissionOnce(plugin);
+  } catch {
+    return false;
+  }
+};
+
+export const isNotificationPermissionGranted = async (): Promise<boolean> => {
+  const plugin = getLocalNotificationsPlugin();
+  if (!plugin) return true;
+  try {
+    const current = await plugin.checkPermissions();
+    return current.display === "granted";
+  } catch {
+    return false;
+  }
+};
+
+export const requestNotificationPermissionFromSettings =
+  async (): Promise<boolean> => {
+    const plugin = getLocalNotificationsPlugin();
+    if (!plugin) return true;
+    try {
+      const current = await plugin.checkPermissions();
+      if (current.display === "granted") return true;
+      return await requestPermissionOnce(plugin);
+    } catch {
+      return false;
+    }
+  };
 
 export const syncNotificationSchedule = async (
   settings: NotificationSettings,
   lastCompletedDate: DailyStats["lastCompletedDate"],
   currentDailyDate: string | null,
   currentStreak: number,
-  inactivityBaselineDate: Date
+  inactivityBaselineDate: Date,
+  allowPermissionPrompt = false
 ): Promise<void> => {
   const plugin = getLocalNotificationsPlugin();
   if (!plugin) return;
@@ -182,7 +241,7 @@ export const syncNotificationSchedule = async (
     return;
   }
 
-  const granted = await ensurePermission(plugin);
+  const granted = await ensurePermission(plugin, allowPermissionPrompt);
   if (!granted) return;
 
   await ensureChannel(plugin);
@@ -277,19 +336,21 @@ export const runNotificationPrimerFlow = async (
       lastCompletedDate,
       currentDailyDate,
       currentStreak,
-      inactivityBaselineDate
+      inactivityBaselineDate,
+      true
     );
     return;
   }
 
-  await primerPlugin.showPrimer();
+  const primerResult = await primerPlugin.showPrimer();
 
   await syncNotificationSchedule(
     settings,
     lastCompletedDate,
     currentDailyDate,
     currentStreak,
-    inactivityBaselineDate
+    inactivityBaselineDate,
+    primerResult.accepted
   );
 };
 
