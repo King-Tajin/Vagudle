@@ -17,6 +17,7 @@ import type { DailyConfig, DailyStats } from "../../lib/daily";
 import { getLapsedStreak, msUntilNextDailyRelease } from "../../lib/daily";
 import { useBackButtonClose, useBackGestureStyle } from "../../lib/backButton";
 import strings from "../../constants/strings";
+import { WarningText } from "../WarningText";
 
 export type DailyOrigin =
   { type: "daily" } | { type: "normal"; canViewGame: boolean };
@@ -146,12 +147,11 @@ const DailyModalPlayContent = ({
           {strings.DAILY_MODAL_ALREADY_PLAYING_TEXT}
         </p>
       ) : (
-        <p
+        <WarningText
           className="font-code text-xs leading-snug"
           style={{ color: "rgba(212,175,55,0.6)" }}
-        >
-          {strings.DAILY_MODAL_LOCKOUT_WARNING_TEXT}
-        </p>
+          text={strings.DAILY_MODAL_LOCKOUT_WARNING_TEXT}
+        />
       )}
 
       {!isDailyMode && lapsedStreak !== null && (
@@ -163,9 +163,10 @@ const DailyModalPlayContent = ({
           }}
           role="alert"
         >
-          <p className="font-code text-xs leading-snug text-center text-gray-200">
-            {strings.DAILY_MODAL_STREAK_RESET_WARNING_TEXT(lapsedStreak)}
-          </p>
+          <WarningText
+            className="font-code text-xs leading-snug text-gray-200"
+            text={strings.DAILY_MODAL_STREAK_RESET_WARNING_TEXT(lapsedStreak)}
+          />
         </div>
       )}
 

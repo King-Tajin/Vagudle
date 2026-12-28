@@ -13,6 +13,7 @@ import {
   type GenerateStatus,
 } from "../challengeLogic";
 import strings from "../../../../constants/strings";
+import { WarningText } from "../../../WarningText";
 
 const GUESSES_OPTIONS = [
   { value: 9 as const, label: "9" },
@@ -213,12 +214,11 @@ export const FormView = ({
         />
       </div>
       <div className="border-t border-obsidian-700" />
-      <p
+      <WarningText
         className="font-code text-xs leading-snug"
         style={{ color: "rgba(212,175,55,0.6)" }}
-      >
-        {strings.CHALLENGE_FORM_RESULTS_WARNING_TEXT}
-      </p>
+        text={strings.CHALLENGE_FORM_RESULTS_WARNING_TEXT}
+      />
       {generateStatus === "error" && !hasAutoFilledWord && (
         <p className="font-code text-xs text-spice-red">
           {strings.CHALLENGE_FORM_GENERATE_ERROR_TEXT}

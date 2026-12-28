@@ -8,6 +8,7 @@ import {
 } from "../../lib/challenge";
 import { useBackButtonClose, useBackGestureStyle } from "../../lib/backButton";
 import strings from "../../constants/strings";
+import { WarningText } from "../WarningText";
 
 type Props = {
   isOpen: boolean;
@@ -126,12 +127,11 @@ export const ChallengeAcceptModal = ({ isOpen, onPlay, config }: Props) => {
               <p className="font-code text-xs text-gray-500 leading-snug">
                 {strings.CHALLENGE_ACCEPT_MODAL_PROGRESS_SAVED_TEXT}
               </p>
-              <p
+              <WarningText
                 className="font-code text-xs leading-snug"
                 style={{ color: "rgba(212,175,55,0.6)" }}
-              >
-                {strings.CHALLENGE_ACCEPT_MODAL_RESULTS_NOT_COUNTED_TEXT}
-              </p>
+                text={strings.CHALLENGE_ACCEPT_MODAL_RESULTS_NOT_COUNTED_TEXT}
+              />
 
               <button
                 type="button"

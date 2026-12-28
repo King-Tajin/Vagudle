@@ -7,6 +7,7 @@ trustPolicyExclude:
 overrides:
   eslint-plugin-react>eslint: "^10.0.0"
   node-domexception: "npm:@nolyfill/domexception@^1.0.28"
+  "@opentelemetry/api": "~1.9.1"
 
 allowBuilds:
   "@firebase/util": true

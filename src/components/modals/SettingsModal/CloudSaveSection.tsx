@@ -191,12 +191,12 @@ export const CloudSaveSection = ({
       <p className="font-pixel text-xs text-crown-amber tracking-widest leading-none mb-2">
         {strings.CLOUD_SAVE_HEADING}
       </p>
-      <div className="flex items-start gap-1.5 mb-2">
+      <div className="flex items-start justify-center gap-1.5 mb-2">
         <AlertTriangle
           className="w-3.5 h-3.5 shrink-0 mt-0.5 text-crown-amber"
           aria-hidden="true"
         />
-        <p className="font-code text-xs text-gray-500 leading-snug">
+        <p className="font-code text-xs text-gray-500 leading-snug text-center">
           {strings.CLOUD_SAVE_IN_PROGRESS_WARNING_TEXT}
         </p>
       </div>

@@ -12,6 +12,7 @@ import { DICT_LABELS, DICT_DESCRIPTIONS } from "../../lib/challenge";
 import type { DuelConfig, DuelSaveStatus } from "../../lib/duel";
 import { useBackButtonClose, useBackGestureStyle } from "../../lib/backButton";
 import strings from "../../constants/strings";
+import { WarningText } from "../WarningText";
 
 type Props = {
   isOpen: boolean;
@@ -142,12 +143,11 @@ export const DuelModal = ({
                   <p className="font-code text-xs text-gray-500 leading-snug">
                     {strings.DUEL_MODAL_PROGRESS_SAVED_TEXT}
                   </p>
-                  <p
+                  <WarningText
                     className="font-code text-xs leading-snug"
                     style={{ color: "rgba(212,175,55,0.6)" }}
-                  >
-                    {strings.DUEL_MODAL_RESULTS_NOT_COUNTED_TEXT}
-                  </p>
+                    text={strings.DUEL_MODAL_RESULTS_NOT_COUNTED_TEXT}
+                  />
 
                   <button
                     type="button"

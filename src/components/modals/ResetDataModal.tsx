@@ -101,14 +101,14 @@ export const ResetDataModal = ({
     >
       <div className="space-y-4">
         <div
-          className="flex items-start gap-2.5 p-3"
+          className="flex items-start justify-center gap-2.5 p-3"
           style={{
             background: "rgba(196,30,58,0.1)",
             border: "1px solid rgba(196,30,58,0.4)",
           }}
         >
           <AlertTriangle className="w-4 h-4 text-spice-red shrink-0 mt-0.5" />
-          <p className="font-code text-xs text-gray-300 leading-snug">
+          <p className="font-code text-xs text-gray-300 leading-snug text-center">
             {strings.RESET_DATA_WARNING_TEXT}
           </p>
         </div>
